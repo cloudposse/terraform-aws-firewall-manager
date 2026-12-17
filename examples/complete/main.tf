@@ -69,25 +69,12 @@ module "firewall_manager" {
 
   waf_v2_policies = [
     {
-      name               = "linux-policy"
+      name               = "block-external-traffic"
       resource_type_list = ["AWS::ElasticLoadBalancingV2::LoadBalancer", "AWS::ApiGateway::Stage"]
 
       policy_data = {
-        default_action                        = "allow"
+        default_action                        = "block"
         override_customer_web_acl_association = false
-        pre_process_rule_groups = [
-          {
-            "managedRuleGroupIdentifier" : {
-              "vendorName" : "AWS",
-              "managedRuleGroupName" : "AWSManagedRulesLinuxRuleSet",
-              "version" : null
-            },
-            "overrideAction" : { "type" : "NONE" },
-            "ruleGroupArn" : null,
-            "excludeRules" : [],
-            "ruleGroupType" : "ManagedRuleGroup"
-          }
-        ]
       }
     }
   ]
